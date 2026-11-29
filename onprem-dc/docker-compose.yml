@@ -4,10 +4,14 @@ services:
     image: onprem/jenkins:0.1
     container_name: jenkins
     restart: unless-stopped
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_casc/jenkins.yaml
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD}
     ports:
       - "8080:8080"
     volumes:
       - jenkins_home:/var/jenkins_home
+      - ./casc:/var/jenkins_casc:ro
     networks:
       - dc
 

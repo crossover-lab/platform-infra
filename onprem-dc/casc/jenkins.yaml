@@ -1,0 +1,34 @@
+jenkins:
+  systemMessage: "On-prem data center (lab). Configured by JCasC: manual changes will be overwritten."
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          name: "Lab Admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://172.16.228.10:8080/"
+
+jobs:
+  - script: >
+      pipelineJob('normalizer-legacy') {
+        description('Legacy build: test, package, publish to Nexus')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/crossover-lab/app-normalizer.git') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
