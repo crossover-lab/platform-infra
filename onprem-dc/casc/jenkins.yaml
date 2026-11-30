@@ -32,3 +32,14 @@ jobs:
           }
         }
       }
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "nexus-ci-publisher"
+              username: "ci-publisher"
+              password: "${NEXUS_CI_PUBLISHER_PASSWORD}"
+              description: "Nexus: publish to pypi-hosted only"
