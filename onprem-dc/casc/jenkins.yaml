@@ -33,6 +33,22 @@ jobs:
         }
       }
 
+  - script: >
+      pipelineJob('nightly-legacy-report') {
+        description('Scripted legacy job, kept on purpose for migration practice')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/crossover-lab/app-normalizer.git') }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile.nightly')
+          }
+        }
+      }
+
 credentials:
   system:
     domainCredentials:
